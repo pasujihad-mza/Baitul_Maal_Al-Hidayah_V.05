@@ -437,7 +437,7 @@ async function cek(teks){clearTimeout(timer);if(!TOKEN){if(peer){peer.destroy();
   const el=$('pesan'),bawah=el.scrollHeight-el.scrollTop-el.clientHeight<60;
   el.innerHTML=r.pesan.map(m=>`<div class="bl ${m.u===D.user.username?'me':''}"><small>${esc(m.n)} · ${new Date(m.t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</small>${esc(m.x)}</div>`).join('')||'<p>Belum ada pesan.</p>';
   if(bawah||teks)el.scrollTop=el.scrollHeight;
-  $('online').innerHTML='<b style="width:100%">📞 Telepon lewat internet</b>'+(r.online.length?'':'<button class="btn alt" disabled>📞 Telepon</button><small>Tombol aktif jika ada pengguna lain yang sedang membuka aplikasi.</small>');
+  $('online').innerHTML='<b style="width:100%">📞 Telepon Via internet</b>'+(r.online.length?'':'<button class="btn alt" disabled>📞 Telepon</button><small>Tombol aktif jika ada pengguna lain yang sedang membuka aplikasi.</small>');
   r.online.forEach(o=>{const b=document.createElement('button');b.className='btn alt';b.textContent='📞 Telepon '+o.n;b.onclick=()=>telp(o.peer,o.n);$('online').appendChild(b)});lencana()
  }catch(x){if(teks){$('cT').value=teks;toast(x.message,1)}}
  sibuk=false;timer=setTimeout(cek,tab==='chat'?8000:30000)}
